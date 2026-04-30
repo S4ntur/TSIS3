@@ -32,7 +32,6 @@ class Player(pygame.sprite.Sprite):
         colors = {"Red": RED, "Green": GREEN}
         self.image = tint(base, colors[car_color]) if car_color in colors else base
         self.rect  = self.image.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 80))
-        # power-up state
         self.shield    = False
         self.nitro_end = 0     
         self.lives     = 1
