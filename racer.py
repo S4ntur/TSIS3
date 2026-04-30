@@ -61,7 +61,6 @@ class Enemy(pygame.sprite.Sprite):
 
 
 class Coin(pygame.sprite.Sprite):
-    """Weighted coin: weight 1/2/3 → value 10/20/30."""
     def __init__(self, speed):
         super().__init__()
         self.weight = random.choices([1, 2, 3], weights=[5, 3, 1])[0]
@@ -77,7 +76,6 @@ class Coin(pygame.sprite.Sprite):
 
 
 class Obstacle(pygame.sprite.Sprite):
-    """Oil spill (slow) or barrier (instant kill unless shielded)."""
     def __init__(self, speed):
         super().__init__()
         self.kind = random.choice(["oil", "barrier"])
@@ -120,7 +118,6 @@ class PowerUp(pygame.sprite.Sprite):
 
 
 class NitroStrip(pygame.sprite.Sprite):
-    """A green speed-boost strip on the road (road event)."""
     def __init__(self, speed):
         super().__init__()
         self.image = pygame.Surface((80, 14), pygame.SRCALPHA)
@@ -135,11 +132,9 @@ class NitroStrip(pygame.sprite.Sprite):
 
 
 def run_game(username, settings, surface, clock):
-    try:
-        bg   = pygame.image.load("assets/AnimatedStreet.png").convert()
-        bg   = pygame.transform.scale(bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
-    except:
-        bg = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT)); bg.fill(GRAY)
+
+    bg   = pygame.image.load("assets/AnimatedStreet.png").convert()
+    bg   = pygame.transform.scale(bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
     bg_h = bg.get_height()
 
     crash_snd = None
